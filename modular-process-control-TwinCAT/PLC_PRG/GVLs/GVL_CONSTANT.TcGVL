@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <GVL Name="GVL_CONSTANT" Id="{71277c8a-5271-40c2-bbb9-80b837a09595}">
+    <Declaration><![CDATA[{attribute 'qualified_only' := ''}
+VAR_GLOBAL CONSTANT
+	/// LAMP CONTROL
+	BLINK_TIME: TIME := TIME#1s0ms;
+	/// ROBOT TIMES
+	ROBOT_TIMEOUT: TIME := TIME#10S0MS;
+	HOMMING_TIME: TIME := TIME#5s0ms;
+	INITIALIZING_TIME: TIME := TIME#2s0ms;
+	PICKING_A_TIME: TIME := TIME#2s0ms;
+	PICKING_B_TIME: TIME := TIME#3s0ms;
+	PLACING_TIME: TIME := TIME#2s0ms;
+	MIN_PRODUCT_TIME: INT := 2;
+END_VAR]]></Declaration>
+  </GVL>
+</TcPlcObject>

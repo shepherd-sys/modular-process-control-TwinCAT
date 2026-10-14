@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <GVL Name="GVL_IO" Id="{408830de-e308-426f-93ca-383041108b88}">
+    <Declaration><![CDATA[{attribute 'qualified_only' := ''}
+VAR_GLOBAL
+	/// SECURITY
+	DI_EmergencyStop: BOOL;
+	/// CONTROL INPUTS
+	DI_FaultSensor: BOOL;
+	DI_Start: BOOL;
+	DI_Stop: BOOL;
+	DI_Reset: BOOL;
+	/// PROCESS INPUTS
+	DI_ASensor: BOOL;
+	DI_BSensor: BOOL;
+	/// OUTPUTS
+	DO_GreenLight: BOOL;
+	DO_YellowLight: BOOL;
+	DO_RedLight: BOOL;
+	DO_AbortLight: BOOL;
+	/// SCADA
+	ProductTime: INT;
+	RobotMode: E_MODE;
+	SelectedProduct: WSTRING;
+END_VAR]]></Declaration>
+  </GVL>
+</TcPlcObject>

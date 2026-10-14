@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <DUT Name="E_MODE" Id="{fb395854-a2b6-4d8f-9521-24e78cc5971f}">
+    <Declaration><![CDATA[{attribute 'qualified_only' := ''}
+{attribute 'strict' := ''}
+TYPE E_MODE :
+(
+	Manual,
+	Auto
+);
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

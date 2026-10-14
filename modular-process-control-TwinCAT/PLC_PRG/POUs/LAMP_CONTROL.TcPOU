@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="LAMP_CONTROL" Id="{a698398d-cc97-4cb9-8230-3ba5e9a537d0}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK PUBLIC LAMP_CONTROL
+VAR_INPUT
+	eStatus: E_STATUS;
+	bBlinkSignal: BOOL;
+	bProcessFault: BOOL;
+END_VAR
+VAR_OUTPUT
+	xGreenLamp: BOOL;
+	xYellowLamp: BOOL;
+	xRedLamp: BOOL;
+	xAbortLamp: BOOL;
+END_VAR
+VAR
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[xGreenLamp := FALSE;
+xYellowLamp := FALSE;
+xRedLamp := FALSE;
+xAbortLamp := FALSE;
+
+CASE eStatus OF
+	E_STATUS.Aborted:
+		xAbortLamp := TRUE;
+	E_STATUS.RunOk:
+		xGreenLamp := TRUE;
+	E_STATUS.Stopping:
+		xRedLamp := bBlinkSignal;
+	E_STATUS.Stopped:
+		xRedLamp := TRUE;
+END_CASE
+
+xYellowLamp := bProcessFault;]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>
